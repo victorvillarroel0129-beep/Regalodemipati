@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corazón Floreciente - Animación Romántica</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+            font-family: 'Georgia', serif;
+            margin: 0;
+            overflow: hidden;
+        }
+        .garden {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: linear-gradient(45deg, #ff6b6b, #ff9ff3);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0;
+            animation: fall 5s linear infinite;
+        }
+        .petal:nth-child(odd) { background: linear-gradient(45deg, #fd79a8, #fdcb6e); }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 200px;
+            height: 200px;
+            background: #ff6b6b;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+            animation: grow 3s ease-in-out 2s forwards;
+        }
+        @keyframes grow {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        .flower {
+            position: absolute;
+            bottom: 20px;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #ff9ff3 30%, #54a0ff 70%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: bloom 2s ease-in-out 4s forwards;
+        }
+        .flower:nth-child(2) { left: 20%; animation-delay: 4.5s; }
+        .flower:nth-child(3) { right: 20%; animation-delay: 5s; }
+        .flower:nth-child(4) { left: 40%; animation-delay: 5.5s; }
+        .flower:nth-child(5) { right: 40%; animation-delay: 6s; }
+        @keyframes bloom {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .message {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 32px;
+            color: #e17055;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 2s ease-in-out 7s forwards;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+        .floating-text {
+            position: absolute;
+            bottom: 100px;
+            font-size: 24px;
+            color: #ff6b6b;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            animation: floatUp 4s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-200px); }
+        }
+        .button {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s;
+        }
+        .button:hover {
+            background: #ff5252;
+        }
+    </style>
+</head>
+<body>
+    <div class="garden">
+        <!-- Pétalos cayendo -->
+        <div class="petal" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="petal" style="left: 20%; animation-delay: 0.5s;"></div>
+        <div class="petal" style="left: 30%; animation-delay: 1s;"></div>
+        <div class="petal" style="left: 40%; animation-delay: 1.5s;"></div>
+        <div class="petal" style="left: 50%; animation-delay: 2s;"></div>
+        <div class="petal" style="left: 60%; animation-delay: 2.5s;"></div>
+        <div class="petal" style="left: 70%; animation-delay: 3s;"></div>
+        <div class="petal" style="left: 80%; animation-delay: 3.5s;"></div>
+        <div class="petal" style="left: 90%; animation-delay: 4s;"></div>
+        
+        <!-- Corazón que se forma -->
+        <div class="heart"></div>
+        
+        <!-- Flores que florecen -->
+        <div class="flower"></div>
+        <div class="flower"></div>
+        <div class="flower"></div>
+        <div class="flower"></div>
+        <div class="flower"></div>
+        
+        <!-- Mensaje final -->
+        <div class="message">Feliz Cumpleaños, Mi Amor. Eres mi todo.</div>
+        
+        <!-- Botón para textos flotantes -->
+        <button class="button" onclick="showLove()">Haz clic para más amor</button>
+    </div>
+
+    <script>
+        function showLove() {
+            const garden = document.querySelector('.garden');
+            const text = document.createElement('div');
+            text.className = 'floating-text';
+            text.textContent = 'Te amo';
+            text.style.left = Math.random() * 80 + 10 + '%'; // Posición aleatoria horizontal
+            garden.appendChild(text);
+            
+            // Remover el texto después de la animación
+            setTimeout(() => {
+                garden.removeChild(text);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
